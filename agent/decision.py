@@ -27,7 +27,7 @@ def _next_groq_client():
     return AsyncGroq(api_key=next(_key_cycle))
 
 from .config import (
-    GROQ_API_KEY, DECISION_LOOKBACK, MONITORED_PAIRS,
+    GROQ_API_KEY, DECISION_LOOKBACK, HISTORY_WINDOW_HOURS, MONITORED_PAIRS,
     MOMENTUM_MIN_PCT, MOMENTUM_BAND_LOW_PCT, MOMENTUM_BAND_HIGH_PCT,
 )
 from .db     import get_recent_rates, insert_decision, get_conn
@@ -127,8 +127,9 @@ def _recent_decision_history(pair: str, n: int = 5) -> list[dict]:
            FROM decisions d
            JOIN markets m ON m.market_id_hex = d.market_id_hex
            WHERE d.pair=? AND d.source='llm' AND d.action='create_market'
+             AND d.created_at > datetime('now', ?)
            ORDER BY d.id DESC LIMIT ?""",
-        (pair, n)
+        (pair, f"-{HISTORY_WINDOW_HOURS:g} hours", n)
     ).fetchall()
     return [dict(r) for r in rows]
 

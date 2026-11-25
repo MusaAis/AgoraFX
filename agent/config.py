@@ -34,6 +34,7 @@ RESOLVER_INTERVAL_SEC = 60
 # ── Market params ─────────────────────────────────────────────────
 MARKET_DURATION_SEC   = 3600
 MOMENTUM_MIN_PCT       = float(os.getenv("MOMENTUM_MIN_PCT", "0.05"))
+HISTORY_WINDOW_HOURS = float(os.getenv("HISTORY_WINDOW_HOURS", "6"))
 MOMENTUM_BAND_LOW_PCT  = float(os.getenv("MOMENTUM_BAND_LOW_PCT", "0.03"))
 MOMENTUM_BAND_HIGH_PCT = float(os.getenv("MOMENTUM_BAND_HIGH_PCT", "0.08"))
 DECISION_LOOKBACK     = 20
